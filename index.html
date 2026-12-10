@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name — Software Engineer</title>
+<meta name="description" content="Software engineer building integrations and automation that connect HR systems, directories and business apps.">
+<meta property="og:title" content="Your Name — Software Engineer">
+<meta property="og:description" content="Integrations, APIs and automation for HR and IT teams.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://meghakhangarot.com/">
+<link rel="canonical" href="https://meghakhangarot.com/">
+<meta name="theme-color" content="#0b1530">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ctext x='16' y='22' font-size='16' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3EYN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="Midnight">
+
+<svg class="wall" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+  <rect width="1440" height="900" class="sky"></rect>
+  <circle cx="1090" cy="360" r="130" class="sun"></circle>
+  <path class="h1" d="M0 560 C200 470 360 520 520 480 C700 430 860 520 1040 470 C1200 430 1330 470 1440 450 L1440 900 L0 900 Z"></path>
+  <path class="h2" d="M0 650 C180 590 330 640 520 600 C720 560 900 650 1100 600 C1260 565 1360 600 1440 590 L1440 900 L0 900 Z"></path>
+  <path class="h3" d="M0 740 C240 690 420 740 640 705 C860 670 1060 740 1260 710 C1350 698 1400 705 1440 700 L1440 900 L0 900 Z"></path>
+  <path class="h4" d="M0 820 C300 790 600 830 900 805 C1150 785 1300 810 1440 800 L1440 900 L0 900 Z"></path>
+</svg>
+
+<header class="bar">
+  <strong>Your Name</strong>
+  <span class="bar-muted">Software Engineer · Open to new roles</span>
+  <div class="bar-right">
+    <button id="theme-btn" class="theme-btn" type="button" aria-label="Switch colour theme"><span class="dot"></span><span id="theme-name">Theme: Midnight</span></button>
+    <a href="resume.pdf" class="bar-link">Download résumé</a>
+  </div>
+</header>
+
+<main class="desk">
+  <p id="empty" class="empty" hidden>Pick an app from the dock below to look around.</p>
+
+  <section id="win" class="win" aria-labelledby="win-title">
+    <div class="titlebar">
+      <h2 id="win-title">About me</h2>
+      <button id="close" class="close" type="button" aria-label="Close window">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="body">
+
+      <div class="pane" data-pane="about">
+        <div class="intro">
+          <div class="photo"><img src="photo.jpg" alt="Your Name" onerror="this.remove()"><span>Your photo</span></div>
+          <div>
+            <h1>Your Name</h1>
+            <p class="sub">Software Engineer · Integrations &amp; automation</p>
+          </div>
+        </div>
+        <p class="lead">I build the integrations that connect HR systems, directories and business apps, so new hires get access on day one and leavers lose it the moment they go. I work mostly in Java, Python and AWS.</p>
+        <div class="feature-grid">
+          <button class="feature" data-open="projects" type="button"><b>Onboarding automation</b>HR record to every app on day one</button>
+          <button class="feature" data-open="projects" type="button"><b>Sync health dashboard</b>Failed syncs and fixes in one view</button>
+        </div>
+        <div class="actions">
+          <button class="btn primary" data-open="projects" type="button">See all projects</button>
+          <button class="btn" data-open="contact" type="button">Get in touch</button>
+        </div>
+      </div>
+
+      <div class="pane" data-pane="projects" hidden>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="pill" data-filter="all" aria-pressed="true" type="button">All</button>
+          <button class="pill" data-filter="automation" aria-pressed="false" type="button">Automation</button>
+          <button class="pill" data-filter="tools" aria-pressed="false" type="button">Tools</button>
+        </div>
+        <div id="projects" class="cards"></div>
+      </div>
+
+      <div class="pane" data-pane="experience" hidden>
+        <ol class="timeline" id="jobs"></ol>
+      </div>
+
+      <div class="pane" data-pane="skills" hidden>
+        <div class="skills" id="skills"></div>
+      </div>
+
+      <div class="pane" data-pane="terminal" hidden>
+<pre class="term"><span class="p">$</span> whoami
+Your Name, software engineer
+<span class="p">$</span> cat focus.txt
+Integrations · APIs · automation for HR and IT
+<span class="p">$</span> ls projects/
+onboarding-sync/  sync-dashboard/  offboarding-bot/
+<span class="p">$</span> echo $STATUS
+Open to new roles</pre>
+      </div>
+
+      <div class="pane" data-pane="contact" hidden>
+        <p class="lead">I'm open to software engineering roles in integrations and backend work. The quickest way to reach me is email or LinkedIn.</p>
+        <div class="contact">
+          <a class="c primary" href="mailto:you@example.com">Email<span>you@example.com</span></a>
+          <a class="c" href="https://www.linkedin.com/in/yourname" target="_blank" rel="noopener">LinkedIn<span>/in/yourname</span></a>
+          <a class="c" href="https://github.com/yourname" target="_blank" rel="noopener">GitHub<span>@yourname</span></a>
+          <a class="c" href="resume.pdf">Résumé<span>PDF, 1 page</span></a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<nav class="dock" aria-label="Apps" id="dock"></nav>
+
+<script src="script.js"></script>
+</body>
+</html>
