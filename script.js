@@ -1,20 +1,35 @@
 {
   // ---- Your content: edit these lists ----
   const projects = [
-    { name: 'Day-one onboarding', kind: 'Automation', tag: 'automation', cover: 'h1', problem: 'New hires waited days for accounts.', result: 'Access ready on day one, no tickets.', tech: 'Java · SCIM · AWS', link: '#' },
-    { name: 'Sync health dashboard', kind: 'Tool', tag: 'tools', cover: 'h2', problem: 'Sync errors failed silently.', result: 'Every failure visible with its fix.', tech: 'Angular · SQL', link: '#' },
-    { name: 'Offboarding cleanup', kind: 'Automation', tag: 'automation', cover: 'h3', problem: 'Leavers kept app access.', result: 'Access removed automatically on exit.', tech: 'Python · REST', link: '#' }
+    { name: 'Access Certification & Governance', kind: 'IAM · RoboMQ', tag: 'iam', cover: 'h1', what: 'An automated module (Angular + Node.js) to review and validate user permissions across 81 third-party SaaS apps, including ServiceNow and Salesforce.', impact: 'Enforces least privilege (PoLP) and supports regulatory compliance.', tech: 'Angular · Node.js · RBAC' },
+    { name: 'Workforce360', kind: 'IAM · RoboMQ', tag: 'iam', cover: 'h2', what: 'A unified identity platform with Angular dashboards and Node.js services that brings HR, ATS and IdP data together.', impact: 'A 360° view of the workforce lifecycle across thousands of employee records.', tech: 'Angular · Node.js · MySQL' },
+    { name: 'Hire2Retire lifecycle automation', kind: 'IAM · RoboMQ', tag: 'iam', cover: 'h3', what: 'Onboarding and offboarding workflows, plus integrations with Entra ID, Active Directory, Okta and Google Workspace over OAuth 2.0 and OIDC.', impact: 'Less manual RBAC work, and employee transitions captured automatically.', tech: 'Angular · Node.js · OAuth 2.0 · OIDC' },
+    { name: 'IAM data ingestion', kind: 'Platform · RoboMQ', tag: 'platform', cover: 'h4', what: 'Ingestion services that sync identity data into AWS DynamoDB to track role and access changes.', impact: 'Thousands of records synced within 5 minutes.', tech: 'Node.js · AWS DynamoDB' },
+    { name: 'Faster identity reports', kind: 'Platform · RoboMQ', tag: 'platform', cover: 'h2', what: 'Optimized complex MySQL queries and added strategic indexing for high-volume identity reports.', impact: '30% lower data-retrieval latency.', tech: 'MySQL' },
+    { name: 'End-to-end test automation', kind: 'Quality · RoboMQ', tag: 'platform', cover: 'h3', what: 'A Playwright end-to-end testing feature covering supported product workflows.', impact: 'About 85% less manual QA effort.', tech: 'Playwright · TypeScript' },
+    { name: 'TicketHub', kind: 'Personal project', tag: 'personal', cover: 'h1', what: 'A high-concurrency microservices ticketing platform with distributed locking for transactional integrity and a MongoDB blog engine.', impact: 'Runs on Docker and Kubernetes (GCP), with Jest unit tests.', tech: 'Node.js · TypeScript · React · Kubernetes' }
   ];
   const jobs = [
-    { when: 'Now', role: 'Software Engineer, integration platform', text: 'Build connectors that sync people data across HR systems, directories and apps.' },
-    { when: 'Earlier', role: 'Associate Engineer', text: 'Shipped my first end-to-end sync workflow and supported it in production.' },
-    { when: 'Education', role: 'Degree in Computer Science', text: 'Final-year project on workflow automation.' }
+    { when: 'July 2024 – Present', role: 'Software Engineer, RoboMQ', points: [
+      'Architected an automated Access Certification module across 81 SaaS apps.',
+      'Built Workforce360, unifying HR, ATS and IdP data into one view.',
+      'Scaled Node.js/Express group-management APIs with RBAC across 4+ directory services at 99.7% uptime.',
+      'Cut identity-report latency by 30% and manual QA effort by about 85%.'
+    ] },
+    { when: 'January 2024 – June 2024', role: 'Product Development Intern, RoboMQ', points: [
+      'Integrated Entra ID, Active Directory, Okta and Google Workspace via OAuth 2.0 and OIDC.',
+      'Automated Jira ticket lifecycles from Hire2Retire with the Jira SDK.',
+      'Improved the Hire2Retire Angular frontend and Node.js backend.'
+    ] },
+    { when: 'August 2020 – May 2024', role: 'Computer Science, JK Lakshmipat University, Jaipur', points: ['CGPA 8.5'] }
   ];
   const skills = [
-    { group: 'Languages', items: ['Java', 'Python', 'SQL', 'TypeScript'] },
-    { group: 'APIs & integration', items: ['REST', 'SCIM', 'Webhooks', 'OAuth'] },
-    { group: 'Cloud & tools', items: ['AWS', 'Docker', 'Git'] },
-    { group: 'Frontend', items: ['Angular', 'HTML/CSS'] }
+    { group: 'Languages', items: ['JavaScript', 'TypeScript', 'Java 21', 'Go', 'SQL'] },
+    { group: 'Backend & frontend', items: ['Node.js', 'Express.js', 'REST APIs', 'Microservices', 'Event-driven architecture', 'Angular', 'React'] },
+    { group: 'Identity & security', items: ['IAM', 'IGA', 'OAuth 2.0', 'OIDC', 'SAML', 'SSO', 'SCIM', 'RBAC', 'Access reviews'] },
+    { group: 'Cloud & DevOps', items: ['AWS', 'GCP', 'Docker', 'Kubernetes', 'CI/CD', 'Linux'] },
+    { group: 'Data & messaging', items: ['MySQL', 'MongoDB', 'DynamoDB', 'Redis', 'RabbitMQ'] },
+    { group: 'Testing & practice', items: ['Playwright', 'Jest', 'System design', 'Code reviews', 'Agile/Scrum'] }
   ];
   const apps = [
     { id: 'about', label: 'About me', chip: 'var(--accent)' },
@@ -36,7 +51,7 @@
     `<button class="app" type="button" data-open="${a.id}"><i style="background:${a.chip}"></i>${esc(a.label)}</button>`).join('');
 
   $('#jobs').innerHTML = jobs.map((j) =>
-    `<li><span class="when">${esc(j.when)}</span><h3>${esc(j.role)}</h3><p>${esc(j.text)}</p></li>`).join('');
+    `<li><span class="when">${esc(j.when)}</span><h3>${esc(j.role)}</h3><ul>${j.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></li>`).join('');
 
   $('#skills').innerHTML = skills.map((g) =>
     `<div><h3>${esc(g.group)}</h3><div class="tags">${g.items.map((s) => `<span>${esc(s)}</span>`).join('')}</div></div>`).join('');
@@ -47,10 +62,10 @@
         <div class="cover" style="background:var(--${p.cover})"><span>${esc(p.kind)}</span></div>
         <div class="card-body">
           <h3>${esc(p.name)}</h3>
-          <p><b>Problem:</b> ${esc(p.problem)}</p>
-          <p><b>Result:</b> ${esc(p.result)}</p>
+          <p>${esc(p.what)}</p>
+          <p><b>Impact:</b> ${esc(p.impact)}</p>
           <span class="tech">${esc(p.tech)}</span>
-          <a href="${esc(p.link)}">Read case study →</a>
+          ${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">View project →</a>` : ''}
         </div>
       </article>`).join('');
     document.querySelectorAll('.pill').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));

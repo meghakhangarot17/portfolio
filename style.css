@@ -69,11 +69,13 @@ h1{margin:0;font-size:clamp(30px,5vw,40px);line-height:1.05;font-weight:800;lett
 .card a{margin-top:auto;font-size:14px;font-weight:700;text-decoration:none}
 
 .timeline{list-style:none;margin:0;padding:0 0 0 22px;border-left:3px solid var(--line)}
-.timeline li{position:relative;padding:0 0 22px 8px}
-.timeline li::before{content:"";position:absolute;left:-33px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--accent);border:4px solid #fff}
+.timeline>li{position:relative;padding:0 0 22px 8px}
+.timeline>li::before{content:"";position:absolute;left:-33px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--accent);border:4px solid #fff}
 .when{font-size:13px;font-weight:700;color:var(--accent)}
 .timeline h3{margin:2px 0 4px;font-size:19px;font-weight:800}
-.timeline p{margin:0;font-size:15px;color:var(--muted)}
+.timeline ul{margin:4px 0 0;padding-left:18px;font-size:15px;color:var(--muted)}
+.timeline ul li{padding:0 0 4px}
+.timeline ul li::before{content:none}
 
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
 .skills h3{margin:0 0 10px;font-size:15px;font-weight:800}
